@@ -1,6 +1,425 @@
-.mt-12 {
-  margin-top: 12px;
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-soft: #eef2ff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+
+  /* タブ別テーマカラー */
+  --primary: #4f46e5;
+  --primary-light: #e0e7ff;
+  --grad-home: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  --grad-goals: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  --grad-cal: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%);
+  --grad-chat: linear-gradient(135deg, #e11d48 0%, #db2777 100%);
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 20px rgba(79, 70, 229, 0.12);
 }
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  line-height: 1.5;
+}
+
+.app-shell {
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+/* カラフルグラデーションヘッダー */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--grad-home);
+  color: #ffffff;
+  padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  box-shadow: var(--shadow-md);
+  transition: background 0.3s ease;
+}
+
+.app-header.theme-goals { background: var(--grad-goals); }
+.app-header.theme-cal { background: var(--grad-cal); }
+.app-header.theme-chat { background: var(--grad-chat); }
+
+.app-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.app-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.icon-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.card .icon-btn {
+  background: #f1f5f9;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* メイン領域（下部タスクバー分の余白をしっかり確保） */
+.main-content {
+  flex: 1;
+  padding: 14px 14px calc(92px + env(safe-area-inset-bottom));
+}
+
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeIn 0.2s ease;
+}
+
+.tab-panel.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* カードデザイン */
+.card {
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: var(--shadow-sm);
+}
+
+.highlight-card {
+  background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 50%, #fdf2f8 100%);
+  border: 1.5px solid #c7d2fe;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.badge-indigo {
+  background: var(--grad-home);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.pill {
+  background: #ffffff;
+  color: #4f46e5;
+  border: 1px solid #c7d2fe;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.next-action-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid #e0e7ff;
+}
+
+.next-action-title {
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin: 3px 0;
+  color: #1e1b4b;
+}
+
+.advice-text {
+  margin: 0;
+  font-size: 0.86rem;
+  background: #fffbeb;
+  border-left: 4px solid #f59e0b;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #78350f;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 目標アイテム＆プログレスバー */
+.goal-item {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.goal-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.goal-name {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: #0f172a;
+}
+
+.goal-meta {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.progress-track {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981 0%, #3b82f6 100%);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.goal-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+/* ステップ一覧 */
+.step-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.step-item.done {
+  opacity: 0.58;
+  background: #f1f5f9;
+}
+
+.step-item.done .step-text {
+  text-decoration: line-through;
+}
+
+.step-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.step-left input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #10b981;
+  cursor: pointer;
+}
+
+.step-text {
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.step-sub {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.minutes-tag {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* フォーム＆ボタン */
+.goal-form, .cal-event-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #334155;
+  flex: 1;
+}
+
+.field-row {
+  display: flex;
+  gap: 10px;
+}
+
+input[type="text"], input[type="password"], input[type="time"], select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  background: #ffffff;
+  color: var(--text);
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--grad-home);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+#tab-goals .btn-primary {
+  background: var(--grad-goals);
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+}
+
+#tab-calendar .btn-primary {
+  background: var(--grad-cal);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+}
+
+#tab-chat .btn-primary {
+  background: var(--grad-chat);
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+}
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.btn-sm {
+  padding: 7px 11px;
+  font-size: 0.78rem;
+  border-radius: 10px;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  color: var(--muted);
+  border-radius: 9px;
+  padding: 4px 9px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* カレンダーグリッド */
+.mt-12 { margin-top: 12px; }
 
 .cal-header {
   display: flex;
@@ -11,102 +430,93 @@
 
 .cal-month-title {
   margin: 0;
-  font-size: 1rem;
-  font-weight: 800;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #9a3412;
 }
 
 .cal-weekdays {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 800;
   color: var(--muted);
   margin-bottom: 6px;
 }
 
-.cal-weekdays .sun {
-  color: #dc2626;
-}
-
-.cal-weekdays .sat {
-  color: #2563eb;
-}
+.cal-weekdays .sun { color: #ef4444; }
+.cal-weekdays .sat { color: #3b82f6; }
 
 .cal-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
+  gap: 5px;
 }
 
 .cal-cell {
   min-height: 54px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 4px;
-  background: #fff;
+  border: 1.5px solid #f1f5f9;
+  border-radius: 12px;
+  padding: 4px 2px;
+  background: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
   gap: 2px;
   cursor: pointer;
-  font-size: 0.78rem;
+  color: var(--text);
 }
 
 .cal-cell.outside {
-  background: #f9fafb;
-  color: #9ca3af;
+  background: #f8fafc;
+  color: #cbd5e1;
 }
 
 .cal-cell.today {
-  border-color: var(--primary);
-  box-shadow: inset 0 0 0 1px var(--primary);
+  border-color: #f97316;
+  background: #fff7ed;
 }
 
 .cal-cell.selected {
-  background: var(--surface-soft);
-  border-color: var(--primary);
-  font-weight: 800;
+  background: linear-gradient(135deg, #ffedd5 0%, #fef3c7 100%);
+  border-color: #ea580c;
+  font-weight: 900;
+  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.2);
 }
 
-.cal-day-num {
-  font-size: 0.78rem;
-  line-height: 1.2;
-}
+.cal-day-num { font-size: 0.8rem; }
 
 .cal-dots {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
 }
 
 .cal-dot {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--primary);
+  background: #6366f1;
 }
 
-.cal-dot.biweekly {
-  background: #059669;
-}
-
-.cal-dot.fixed {
-  background: #d97706;
-}
+.cal-dot.biweekly { background: #10b981; }
+.cal-dot.fixed { background: #f59e0b; }
 
 .cal-free-mini {
   font-size: 0.62rem;
-  color: var(--muted);
+  font-weight: 700;
+  color: #059669;
 }
 
-.cal-event-form {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 10px;
+.free-slot-box {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.82rem;
 }
 
 .time-pair {
@@ -116,8 +526,8 @@
 }
 
 .time-pair input[type="time"] {
-  padding: 7px 6px;
-  font-size: 0.8rem;
+  padding: 8px 6px;
+  font-size: 0.82rem;
 }
 
 .event-add-row {
@@ -125,35 +535,187 @@
   gap: 8px;
 }
 
-.tag-fixed {
+.tag-fixed, .tag-biweekly, .tag-single {
   display: inline-block;
   font-size: 0.68rem;
-  font-weight: 700;
-  padding: 2px 6px;
+  font-weight: 800;
+  padding: 2px 7px;
   border-radius: 6px;
-  background: #fef3c7;
-  color: #92400e;
-  margin-right: 4px;
+  margin-right: 5px;
 }
 
-.tag-biweekly {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: #d1fae5;
-  color: #065f46;
-  margin-right: 4px;
+.tag-fixed { background: #fef3c7; color: #b45309; }
+.tag-biweekly { background: #d1fae5; color: #047857; }
+.tag-single { background: #e0e7ff; color: #4338ca; }
+
+/* チャットUI */
+.mood-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
 }
 
-.tag-single {
-  display: inline-block;
-  font-size: 0.68rem;
+.chip {
+  background: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 0.76rem;
   font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 6px;
+  cursor: pointer;
+}
+
+.chat-messages {
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: #f8fafc;
+  border-radius: 14px;
+  margin-bottom: 10px;
+}
+
+.msg {
+  max-width: 84%;
+  padding: 10px 13px;
+  border-radius: 16px;
+  font-size: 0.84rem;
+}
+
+.msg-ai {
+  align-self: flex-start;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 4px;
+}
+
+.msg-user {
+  align-self: flex-end;
+  background: var(--grad-chat);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+}
+
+/* ===================================================
+   YouTube風 ボトムタスクバー（画面下部に完全固定）
+   =================================================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 520px;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid #e2e8f0;
+  padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px 2px;
+  color: #64748b;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nav-icon-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  font-size: 1.15rem;
+  transition: all 0.2s ease;
+}
+
+/* タブごとのアクティブカラー */
+.nav-btn[data-tab="tab-home"].active {
+  color: #4f46e5;
+  font-weight: 900;
+}
+.nav-btn[data-tab="tab-home"].active .nav-icon-pill {
   background: #e0e7ff;
-  color: #3730a3;
-  margin-right: 4px;
+  transform: scale(1.06);
+}
+
+.nav-btn[data-tab="tab-goals"].active {
+  color: #059669;
+  font-weight: 900;
+}
+.nav-btn[data-tab="tab-goals"].active .nav-icon-pill {
+  background: #d1fae5;
+  transform: scale(1.06);
+}
+
+.nav-btn[data-tab="tab-calendar"].active {
+  color: #ea580c;
+  font-weight: 900;
+}
+.nav-btn[data-tab="tab-calendar"].active .nav-icon-pill {
+  background: #ffedd5;
+  transform: scale(1.06);
+}
+
+.nav-btn[data-tab="tab-chat"].active {
+  color: #e11d48;
+  font-weight: 900;
+}
+.nav-btn[data-tab="tab-chat"].active .nav-icon-pill {
+  background: #ffe4e6;
+  transform: scale(1.06);
+}
+
+/* 設定モーダル */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal.hidden { display: none; }
+
+.modal-content {
+  background: #ffffff;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
