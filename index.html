@@ -1,33 +1,235 @@
-<!-- 下部ナビゲーション（YouTube風タスクバー） -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BabyStep - 目標＆ステップ管理</title>
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="BabyStep" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./repurika.jpg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ヘッダー -->
+    <header class="app-header">
+      <div>
+        <h1 class="app-title">BabyStep</h1>
+        <p id="header-subtitle" class="app-subtitle">本気度×空き時間で、今すぐ1ミリ進もう</p>
+      </div>
+      <button id="open-settings-btn" class="icon-btn" aria-label="設定">⚙️</button>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="main-content">
+      <!-- 1. ホーム（今日の集中5つ＆すぐできる一歩） -->
+      <section id="tab-home" class="tab-panel active">
+        <div class="card highlight-card">
+          <div class="card-top">
+            <span class="badge-indigo">🔥 今日のイチオシ一歩</span>
+            <span id="free-time-badge" class="pill">空き時間: 計算中</span>
+          </div>
+          <div id="next-action-box" class="next-action-box">
+            <p class="muted">目標を登録すると、今の空き時間に合う一歩を提案します。</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2>🎯 集中する目標（最大5つ）</h2>
+            <span id="focus-count-label" class="muted">0 / 5</span>
+          </div>
+          <div id="focus-goals-list" class="stack"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2>✅ 今日のベビーステップ</h2>
+            <button id="regen-all-steps-btn" class="btn btn-sm btn-secondary">まとめて分解</button>
+          </div>
+          <div id="today-steps-list" class="stack"></div>
+        </div>
+      </section>
+
+      <!-- 2. 目標管理（最大30個・本気度設定・AI分解） -->
+      <section id="tab-goals" class="tab-panel">
+        <div class="card">
+          <div class="section-head">
+            <h2>➕ 新しい目標を追加</h2>
+            <span id="total-goals-label" class="muted">0 / 30個</span>
+          </div>
+          <form id="goal-form" class="goal-form">
+            <label class="field">
+              <span>目標タイトル</span>
+              <input type="text" id="goal-title-input" placeholder="例：基本情報技術者試験に合格する" required />
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>本気度</span>
+                <select id="goal-seriousness-input">
+                  <option value="high">🔥 かなり本気</option>
+                  <option value="medium" selected>⚡ そこそこ本気</option>
+                  <option value="low">🌱 ゆるくやりたい</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>期限（任意）</span>
+                <input type="text" id="goal-deadline-input" placeholder="例：来月末 / 2027年春" />
+              </label>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="goal-focus-input" checked />
+              <span>今日の「集中5つ」に入れる</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary">目標を保存する</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2>📋 目標リスト（最大30個）</h2>
+          </div>
+          <div id="all-goals-list" class="stack"></div>
+        </div>
+      </section>
+
+      <!-- 3. 予定・空き時間（月間カレンダー・毎週/隔週・単発） -->
+      <section id="tab-calendar" class="tab-panel">
+        <div class="card">
+          <div class="cal-header">
+            <button type="button" id="prev-month-btn" class="btn btn-sm btn-secondary">◀ 前月</button>
+            <h2 id="cal-month-title" class="cal-month-title">2026年12月</h2>
+            <button type="button" id="next-month-btn" class="btn btn-sm btn-secondary">翌月 ▶</button>
+          </div>
+
+          <div class="cal-weekdays">
+            <span class="sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="sat">土</span>
+          </div>
+          <div id="calendar-grid" class="cal-grid"></div>
+
+          <div id="selected-day-summary" class="free-slot-box mt-12"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2 id="selected-day-heading">🗓️ 選択日の予定を追加</h2>
+          </div>
+          <form id="event-form" class="cal-event-form">
+            <label class="field">
+              <span>予定名</span>
+              <input type="text" id="event-title-input" placeholder="例：大学授業 / バイト / 散歩" required />
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>開始</span>
+                <input type="time" id="event-start-input" value="09:00" required />
+              </label>
+              <label class="field">
+                <span>終了</span>
+                <input type="time" id="event-end-input" value="12:00" required />
+              </label>
+            </div>
+
+            <div class="event-add-row">
+              <button type="submit" name="mode" value="single" class="btn btn-primary" style="flex:1;">この日だけ追加</button>
+              <button type="submit" name="mode" value="weekly" class="btn btn-secondary" style="flex:1;">毎週この曜日に追加</button>
+              <button type="submit" name="mode" value="biweekly" class="btn btn-secondary" style="flex:1;">隔週この曜日に追加</button>
+            </div>
+          </form>
+
+          <div class="section-head mt-12">
+            <h2 id="day-events-heading">📌 この日の予定一覧</h2>
+          </div>
+          <div id="day-events-list" class="stack"></div>
+        </div>
+      </section>
+
+      <!-- 4. AIチャット（気分・空き時間に合わせた調整＆タスク分解） -->
+      <section id="tab-chat" class="tab-panel">
+        <div class="card">
+          <div class="section-head">
+            <h2>💬 ステップ調整AI</h2>
+            <button id="clear-chat-btn" class="btn btn-sm btn-secondary">履歴クリア</button>
+          </div>
+
+          <div class="mood-chips">
+            <button type="button" class="chip" data-prompt="今日は疲れているので10分以内でできる一歩を教えて">😴 今日は疲れてる</button>
+            <button type="button" class="chip" data-prompt="今の空き時間と目標の優先順位を見て、今日やるべき順番を提案して">⏱️ 今日の順番を決めて</button>
+            <button type="button" class="chip" data-prompt="やる気が出ない時の最初の一歩を一緒に考えて">🫠 やる気が出ない</button>
+          </div>
+
+          <div id="chat-messages" class="chat-messages"></div>
+
+          <form id="chat-form" class="chat-form">
+            <input type="text" id="chat-input" placeholder="気分や状況を相談しよう..." autocomplete="off" required />
+            <button type="submit" class="btn btn-primary">送信</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- 下部ナビゲーション（YouTube風タスクバー） -->
     <nav class="bottom-nav">
-      <button class="nav-btn active" data-tab="tab-home">
+      <button type="button" class="nav-btn active" data-tab="tab-home">
         <span class="nav-icon-pill">🏠</span>
         <span>ホーム</span>
       </button>
-      <button class="nav-btn" data-tab="tab-goals">
+      <button type="button" class="nav-btn" data-tab="tab-goals">
         <span class="nav-icon-pill">🎯</span>
         <span>目標(30)</span>
       </button>
-      <button class="nav-btn" data-tab="tab-calendar">
+      <button type="button" class="nav-btn" data-tab="tab-calendar">
         <span class="nav-icon-pill">🗓️</span>
         <span>予定・空き</span>
       </button>
-      <button class="nav-btn" data-tab="tab-chat">
+      <button type="button" class="nav-btn" data-tab="tab-chat">
         <span class="nav-icon-pill">💬</span>
         <span>調整AI</span>
       </button>
     </nav>
   </div>
 
-  <!-- 設定モーダル（既存のまま） -->
-  ...
+  <!-- 設定モーダル -->
+  <div id="settings-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content">
+      <div class="section-head">
+        <h2>⚙️ 設定・データ管理</h2>
+        <button type="button" id="close-settings-btn" class="icon-btn">✕</button>
+      </div>
+
+      <label class="field">
+        <span>Gemini API キー（任意・未設定でもローカル分解で動作）</span>
+        <input type="password" id="gemini-api-key-input" placeholder="AIza..." />
+      </label>
+      <button type="button" id="save-api-key-btn" class="btn btn-primary">APIキーを保存</button>
+
+      <hr style="width:100%; border:none; border-top:1px solid #e2e8f0;" />
+
+      <div class="modal-actions">
+        <button type="button" id="export-data-btn" class="btn btn-secondary">データをJSONで書き出し</button>
+        <label class="btn btn-secondary" style="text-align:center;">
+          JSONを読み込み
+          <input type="file" id="import-data-input" accept="application/json" hidden />
+        </label>
+        <button type="button" id="reset-sample-btn" class="btn btn-ghost">サンプルデータに戻す</button>
+      </div>
+    </div>
+  </div>
 
   <script src="./app.js"></script>
   <script>
-    // タブ切り替えに合わせて上部ヘッダーのテーマカラーも連動させる
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const header = document.querySelector(".app-header");
+        if (!header) return;
         header.classList.remove("theme-goals", "theme-cal", "theme-chat");
         if (btn.dataset.tab === "tab-goals") header.classList.add("theme-goals");
         if (btn.dataset.tab === "tab-calendar") header.classList.add("theme-cal");
