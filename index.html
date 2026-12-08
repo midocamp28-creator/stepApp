@@ -20,12 +20,12 @@
         <h1 class="app-title">BabyStep</h1>
         <p id="header-subtitle" class="app-subtitle">本気度×空き時間で、今すぐ1ミリ進もう</p>
       </div>
-      <button id="open-settings-btn" class="icon-btn" aria-label="設定">⚙️</button>
+      <button type="button" id="open-settings-btn" class="icon-btn" aria-label="設定">⚙️</button>
     </header>
 
     <!-- メインコンテンツ -->
     <main class="main-content">
-      <!-- 1. ホーム（今日の集中5つ＆すぐできる一歩） -->
+      <!-- 1. ホーム -->
       <section id="tab-home" class="tab-panel active">
         <div class="card highlight-card">
           <div class="card-top">
@@ -48,13 +48,13 @@
         <div class="card">
           <div class="section-head">
             <h2>✅ 今日のベビーステップ</h2>
-            <button id="regen-all-steps-btn" class="btn btn-sm btn-secondary">まとめて分解</button>
+            <button type="button" id="regen-all-steps-btn" class="btn btn-sm btn-secondary">まとめて分解</button>
           </div>
           <div id="today-steps-list" class="stack"></div>
         </div>
       </section>
 
-      <!-- 2. 目標管理（最大30個・本気度設定・AI分解） -->
+      <!-- 2. 目標管理（最大30個） -->
       <section id="tab-goals" class="tab-panel">
         <div class="card">
           <div class="section-head">
@@ -100,7 +100,7 @@
         </div>
       </section>
 
-      <!-- 3. 予定・空き時間（月間カレンダー・毎週/隔週・単発） -->
+      <!-- 3. 予定・空き時間 -->
       <section id="tab-calendar" class="tab-panel">
         <div class="card">
           <div class="cal-header">
@@ -139,9 +139,9 @@
             </div>
 
             <div class="event-add-row">
-              <button type="submit" name="mode" value="single" class="btn btn-primary" style="flex:1;">この日だけ追加</button>
-              <button type="submit" name="mode" value="weekly" class="btn btn-secondary" style="flex:1;">毎週この曜日に追加</button>
-              <button type="submit" name="mode" value="biweekly" class="btn btn-secondary" style="flex:1;">隔週この曜日に追加</button>
+              <button type="submit" data-mode="single" class="btn btn-primary" style="flex:1;">この日だけ</button>
+              <button type="submit" data-mode="weekly" class="btn btn-secondary" style="flex:1;">毎週</button>
+              <button type="submit" data-mode="biweekly" class="btn btn-secondary" style="flex:1;">隔週</button>
             </div>
           </form>
 
@@ -152,12 +152,12 @@
         </div>
       </section>
 
-      <!-- 4. AIチャット（気分・空き時間に合わせた調整＆タスク分解） -->
+      <!-- 4. AIチャット -->
       <section id="tab-chat" class="tab-panel">
         <div class="card">
           <div class="section-head">
             <h2>💬 ステップ調整AI</h2>
-            <button id="clear-chat-btn" class="btn btn-sm btn-secondary">履歴クリア</button>
+            <button type="button" id="clear-chat-btn" class="btn btn-sm btn-secondary">履歴クリア</button>
           </div>
 
           <div class="mood-chips">
@@ -225,17 +225,5 @@
   </div>
 
   <script src="./app.js"></script>
-  <script>
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const header = document.querySelector(".app-header");
-        if (!header) return;
-        header.classList.remove("theme-goals", "theme-cal", "theme-chat");
-        if (btn.dataset.tab === "tab-goals") header.classList.add("theme-goals");
-        if (btn.dataset.tab === "tab-calendar") header.classList.add("theme-cal");
-        if (btn.dataset.tab === "tab-chat") header.classList.add("theme-chat");
-      });
-    });
-  </script>
 </body>
 </html>
